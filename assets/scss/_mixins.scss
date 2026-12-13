@@ -1,0 +1,98 @@
+@use "sass:map";
+@use "sass:list";
+@use "variables" as *;
+
+// Usage:
+// @include breakpoint("md") → min-width: 768px  (md and up)
+// @include breakpoint("md", "max") → max-width: 768px  (below md)
+@mixin breakpoint($key, $direction: "min") {
+  $value: map.get($breakpoints, $key);
+
+  @if $value == null {
+    @error "Unknown breakpoint `#{$key}`. Available keys: #{map.keys($breakpoints)}.";
+  }
+
+  @media (#{$direction}-width: $value) {
+    @content;
+  }
+}
+
+// Usage:
+// @include fluid-type(1rem, 2vw, 2rem) → clamp(1rem, 2vw, 2rem)
+@mixin fluid-type($min, $preferred, $max) {
+  font-size: clamp($min, $preferred, $max);
+}
+
+// Usage:
+// @include between("md", "xl") → min-width: 768px and max-width: 1199px
+@mixin between($min-key, $max-key) {
+  $min: map.get($breakpoints, $min-key);
+  $max: map.get($breakpoints, $max-key);
+
+  @if $min == null {
+    @error "Unknown breakpoint `#{$min-key}`. Available keys: #{map.keys($breakpoints)}.";
+  }
+
+  @if $max == null {
+    @error "Unknown breakpoint `#{$max-key}`. Available keys: #{map.keys($breakpoints)}.";
+  }
+
+  @media (min-width: $min) and (max-width: #{$max - 1px}) {
+    @content;
+  }
+}
+
+// Usage:
+// @include grid-layout($columns: 200px 1fr, $rows: auto, $gap: 16px);
+// Creates a grid layout with specified columns, rows, and gap. Parameters are optional.
+@mixin grid-layout($display: null, $columns: null, $rows: null, $gap: null) {
+  display: $display;
+  grid-template-columns: $columns;
+  grid-template-rows: $rows;
+  gap: $gap;
+}
+
+// Usage:
+// @include col-span(2, 4) → grid-column: 2 / 4
+// @include col-span(2) → grid-column-start: 2
+// @include col-span(null, 4) → grid-column-end: 4
+// Used to set grid column start and end positions. Parameters optiional.
+@mixin col-span($start: null, $end: null) {
+  @if $start != null and $end != null {
+    grid-column: #{$start} / #{$end};
+  } @else if $start != null {
+    grid-column-start: $start;
+  } @else if $end != null {
+    grid-column-end: $end;
+  }
+}
+
+// Usage:
+// @include layout-transition(grid-template-columns, gap);
+// Applies $transition-default to each listed property.
+@mixin layout-transition($props...) {
+  $list: ();
+  @each $prop in $props {
+    $list: list.append($list, #{$prop} $transition-default, comma);
+  }
+  transition: $list;
+}
+
+// Usage:
+// @include flex-layout($dir: row, $align: center, $justify: space-between, $wrap: wrap, $gap: 16px);
+// Creates a flexbox layout with direction, alignment, justification, wrapping, and gap. Parameters are optional.
+@mixin flex-layout($display: flex, $dir: null, $align: null, $justify: null, $wrap: null, $gap: null) {
+  display: $display;
+  flex-direction: $dir;
+  align-items: $align;
+  justify-content: $justify;
+  gap: $gap;
+  flex-wrap: $wrap;
+}
+
+// Usage:
+// @include list-style-type($type: none) / @include list-style-type($type: square)
+// Used to remove the default markers from an HTML list.
+@mixin list-style-type($type: null) {
+  list-style-type: $type;
+}

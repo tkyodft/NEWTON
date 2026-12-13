@@ -1,0 +1,72 @@
+// Colors — brand & accent
+$color-accent: #8279b4;
+$color-accent-dark: #6d6597;
+// Colors — text
+$color-text: #434343;
+$color-text-strong: #adc3b4;
+$color-text-em: #a4c0b7;
+
+// Colors — backgrounds
+$color-bg-page: #f9fafc;
+$color-bg-footer: #1d1d1d;
+$color-white: #fff;
+
+// Colors — social media
+$color-facebook: #3b5998;
+$color-facebook-border: #1c3b7d;
+$color-twitter: #55acee;
+$color-twitter-border: #3189cc;
+$color-deviantart: #05cc47;
+$color-deviantart-border: #049935;
+$color-steam: #1b2838;
+$color-steam-border: #0b1521;
+$color-github: #333;
+$color-github-border: #1a1a1a;
+$color-instagram: #e4405f;
+$color-instagram-border: #b92d45;
+$color-spotify: #1db954;
+$color-spotify-border: #1a8440;
+$color-codepen: #000;
+$color-codepen-border: #111;
+
+// Typography
+$font-body: "Oxygen", sans-serif;
+$font-ui: "Montserrat", sans-serif;
+
+// Layout
+$content-max-width: 75rem;
+$navbar-height: 4.8em;
+$sidebar-width-expanded: 21.875rem;
+
+// Padding
+$padding: (
+  "xs": 0.25rem,
+  "sm": 0.5rem,
+  "md": 1rem,
+  "lg": 1.5rem,
+  "xl": 2rem,
+  "xxl": 3rem,
+);
+
+// Z-indexes
+$z-topbar: 3;
+$z-sidebar: 2;
+
+// Transitions
+$transition-default: 0.4s ease-in-out;
+$transition-fast: 0.2s ease-in-out;
+
+// Breakpoints
+$breakpoints: (
+  "xs": 0,
+  // 576px
+  "sm": 36rem,
+  // 768px
+  "md": 48rem,
+  // 992px
+  "lg": 62rem,
+  // 1200px
+  "xl": 75rem,
+  // 1400px
+  "xxl": 87.5rem,
+);

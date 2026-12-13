@@ -1,0 +1,150 @@
+@use "sass:map";
+@use "mixins" as *;
+@use "variables" as *;
+// -----------------------------------------------------------------------------
+// Footer Styles
+// -----------------------------------------------------------------------------
+
+.footer {
+  padding: map.get($padding, "lg");
+  @include grid-layout($display: grid, $gap: map.get($padding, "md"));
+  background-color: $color-bg-footer;
+  @include layout-transition(grid-template-columns, gap);
+
+  @include breakpoint("md") {
+    @include grid-layout($columns: repeat(2, 1fr), $gap: map.get($padding, "md"));
+  }
+
+  @include breakpoint("lg") {
+    @include grid-layout($columns: repeat(auto-fill, 1fr), $gap: map.get($padding, "xxl"));
+    @include col-span(2, -1);
+  }
+
+  @include breakpoint("xxl") {
+    @include grid-layout($columns: repeat(4, 1fr));
+  }
+
+  .footer-column {
+    @include flex-layout($display: flex, $dir: column, $align: center);
+  }
+
+  ul {
+    @include list-style-type($type: none);
+  }
+
+  .affiliate-list {
+    @include grid-layout($display: grid, $columns: repeat(2, 5.75rem), $gap: map.get($padding, "md"));
+    @include layout-transition(grid-template-columns);
+
+    @include breakpoint("lg") {
+      @include grid-layout($columns: repeat(4, 5.75rem));
+    }
+
+    .affiliate-link {
+      position: relative;
+      @include flex-layout($display: flex, $align: center, $justify: center);
+      text-align: center;
+      border: 1px solid $color-accent;
+      height: 35px;
+      transition: border $transition-fast;
+
+      .affiliate-text {
+        @include fluid-type(0.75rem, 1vw, 0.875rem);
+        color: $color-white;
+        transition: opacity $transition-fast;
+        padding: map.get($padding, "sm");
+        letter-spacing: 0.02em;
+      }
+
+      img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity $transition-fast;
+      }
+
+      &:hover {
+        border: 1px solid $color-accent-dark;
+
+        .affiliate-text {
+          opacity: 0;
+        }
+
+        img {
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .social-list {
+    @include grid-layout($display: grid, $columns: repeat(4, 2.75rem), $gap: map.get($padding, "md"));
+
+    .social-link {
+      @include flex-layout($display: flex, $align: center, $justify: center);
+      background: #727272;
+      border-bottom: 5px solid #464646;
+      padding: map.get($padding, "md");
+      color: $color-white;
+      transition:
+        transform $transition-fast,
+        border-bottom-width $transition-fast;
+
+      i {
+        color: $color-white;
+      }
+
+      &:hover {
+        background: #464646;
+      }
+
+      &:hover,
+      &:active {
+        transform: translateY(2px);
+        border-bottom-width: 3px;
+      }
+
+      &.social-facebook {
+        background: $color-facebook;
+        border-bottom-color: $color-facebook-border;
+      }
+
+      &.social-twitter {
+        background: $color-twitter;
+        border-bottom-color: $color-twitter-border;
+      }
+
+      &.social-instagram {
+        background: $color-instagram;
+        border-bottom-color: $color-instagram-border;
+      }
+
+      &.social-spotify {
+        background: $color-spotify;
+        border-bottom-color: $color-spotify-border;
+      }
+
+      &.social-github {
+        background: $color-github;
+        border-bottom-color: $color-github-border;
+      }
+
+      &.social-steam {
+        background: $color-steam;
+        border-bottom-color: $color-steam-border;
+      }
+
+      &.social-deviantart {
+        background: $color-deviantart;
+        border-bottom-color: $color-deviantart-border;
+      }
+
+      &.social-codepen {
+        background: $color-codepen;
+        border-bottom-color: $color-codepen-border;
+      }
+    }
+  }
+}

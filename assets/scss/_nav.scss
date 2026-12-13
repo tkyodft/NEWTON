@@ -1,0 +1,125 @@
+@use "sass:map";
+@use "variables" as *;
+@use "mixins" as *;
+
+// -----------------------------------------------------------------------------
+// Top navigation styles
+// -----------------------------------------------------------------------------
+
+.header-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-topbar;
+  height: $navbar-height;
+  background: $color-white;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.15);
+  transition: transform $transition-default;
+
+  @include breakpoint("lg") {
+    display: none;
+  }
+
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  .top-nav {
+    @include flex-layout($display: flex, $align: center, $justify: space-between);
+    height: 100%;
+    padding: map.get($padding, "lg");
+    gap: map.get($padding, "md");
+
+    .nav-toggle {
+      cursor: pointer;
+      padding: map.get($padding, "sm");
+    }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Site brand styles
+// -----------------------------------------------------------------------------
+
+.site-brand {
+  font-family: $font-ui;
+  font-size: 1.5rem;
+}
+
+// -----------------------------------------------------------------------------
+// Sidebar styles
+// -----------------------------------------------------------------------------
+
+.sidebar-wrapper {
+  position: fixed;
+  left: 0;
+  width: $sidebar-width-expanded;
+  height: 100vh;
+  background-color: $color-white;
+  overflow: hidden;
+  z-index: $z-sidebar;
+  transform: translateX(-100%);
+  transition: transform $transition-default;
+  padding: map.get($padding, "lg") 0;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.15);
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-header {
+    @include flex-layout($display: flex, $align: center, $justify: space-between);
+    padding: map.get($padding, "md") map.get($padding, "lg");
+    color: $color-text;
+    margin-block-end: map.get($padding, "md");
+
+    @include breakpoint("lg") {
+      justify-content: center;
+    }
+
+    .sidebar-toggle {
+      cursor: pointer;
+      padding: map.get($padding, "sm");
+      order: 2;
+    }
+
+    .site-brand {
+      order: 1;
+    }
+  }
+
+  .sidebar-nav {
+    ul {
+      @include list-style-type($type: none);
+    }
+
+    li a {
+      display: block;
+      padding: map.get($padding, "md");
+      color: $color-text;
+      font-family: $font-ui;
+      font-weight: 600;
+      white-space: nowrap;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      transition: color $transition-fast;
+
+      &:hover {
+        background: $color-accent;
+        color: $color-white;
+      }
+    }
+  }
+
+  @include breakpoint("lg") {
+    position: sticky;
+    top: 0;
+    transform: none;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.3);
+
+    .sidebar-toggle {
+      display: none;
+    }
+  }
+}

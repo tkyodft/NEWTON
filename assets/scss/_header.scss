@@ -1,0 +1,16 @@
+@use "mixins" as *;
+
+.hero {
+  background: url("../images/header.png") no-repeat;
+  background-size: cover;
+  height: 533px;
+  background-position: 8% 50%;
+
+  @include breakpoint("lg") {
+    height: 300px;
+  }
+
+  @include breakpoint("xl") {
+    height: 650px;
+  }
+}

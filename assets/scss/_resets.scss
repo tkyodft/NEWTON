@@ -1,0 +1,87 @@
+@use "sass:map";
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+p {
+  margin-block: map.get($padding, "md");
+}
+
+// -----------------------------------------------------------------------------
+// Skip link
+// -----------------------------------------------------------------------------
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 999;
+  padding: map.get($padding, "sm") map.get($padding, "md");
+  background: $color-accent;
+  color: $color-white;
+  font-weight: bold;
+  border-radius: 0 0 map.get($padding, "sm") map.get($padding, "sm");
+
+  &:focus {
+    top: 0;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Focus styles
+// -----------------------------------------------------------------------------
+
+:focus-visible {
+  outline: 2px solid $color-accent;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// -----------------------------------------------------------------------------
+// Reduced motion
+// -----------------------------------------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

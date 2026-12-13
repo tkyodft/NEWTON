@@ -1,0 +1,16 @@
+// -----------------------------------------------------------------------------
+// Utility Styles
+// -----------------------------------------------------------------------------
+@use "variables" as *;
+
+b,
+strong {
+  color: $color-text-strong;
+  text-transform: uppercase;
+}
+
+i,
+em {
+  color: $color-text-em;
+  letter-spacing: 0.2em;
+}
